@@ -21,7 +21,7 @@ const LANG_SOURCES = {
 export function renderEntry(entry, manifest, base) {
   const byId = new Map([...manifest.topics, ...manifest.systems].map((t) => [t.id, t]));
   const dir = entry.pagePath.replace(/index\.html$/, '');
-  const xrefEntry = (t) => (t.status === 'complete' ? `<a href="${base}${t.pagePath}">${esc(t.title)}</a>` : `${esc(t.title)} <span class="muted">(not yet written)</span>`);
+  const xrefEntry = (t) => (t.status === 'complete' ? `<a href="${base}${t.pagePath}">${esc(t.title)}</a>` : `${esc(t.title)} <span class="muted">(upcoming)</span>`);
   const ctx = newContext((short) => xrefEntry(byId.get(stableOf(short))));
   const raw = readFileSync(join(dir, 'content.md'), 'utf8');
   const lines = raw.split('\n');

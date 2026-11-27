@@ -14,7 +14,7 @@ const LEVELS = ['Foundational', 'Intermediate', 'Advanced', 'Principal'];
 
 function row(t, base) {
   return `<li class="row" data-id="${t.id}" data-title="${esc(t.title)}" data-domain="${t.domain}" data-level="${t.level}" data-langs="${t.requiredLanguages.join(' ')}" data-minutes="${t.studyMinutes}" data-gen="${t.status === 'complete' ? 'complete' : 'pending'}" data-keywords="${esc(t.keywords.join(' '))}">`
-    + `<span>${titleLink(t, base)}</span><span class="meta">${t.status === 'complete' ? '' : 'Not yet written · '}${t.level} · ${fmtH(t.studyMinutes)}</span><span class="row-status"></span></li>`;
+    + `<span>${titleLink(t, base)}</span><span class="meta">${t.status === 'complete' ? '' : 'Upcoming · '}${t.level} · ${fmtH(t.studyMinutes)}</span><span class="row-status"></span></li>`;
 }
 
 function domainGroup(code, name, items, open) {
@@ -25,13 +25,13 @@ function domainGroup(code, name, items, open) {
 function buildIndex() {
   const written = m.topics.filter((t) => t.status === 'complete').length;
   const sysWritten = m.systems.filter((t) => t.status === 'complete').length;
-  const patternsLink = m.patterns.status === 'complete' ? `<a href="${m.patterns.pagePath}">Cross-cutting patterns</a>` : 'Cross-cutting patterns (not yet written)';
+  const patternsLink = m.patterns.status === 'complete' ? `<a href="${m.patterns.pagePath}">Cross-cutting patterns</a>` : 'Cross-cutting patterns (upcoming)';
   const opts = (pairs) => pairs.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join('');
   const body = `<main class="wrap" id="main">
 <h1>${SITE_TITLE}</h1>
 <p class="tagline">${SITE_TAGLINE}.</p>
 <p class="lede">From foundational mental models to principal-level architectural judgment, for senior, staff, and principal engineers. ${m.topics.length} topics and ${m.systems.length} system dissections, each with mechanisms, capacity math, failure analysis, runnable examples, and interview preparation.</p>
-<p class="muted">Written and validated so far: ${written} of ${m.topics.length} topics, ${sysWritten} of ${m.systems.length} system dissections. Items without a link are planned and not yet written.</p>
+<p class="muted">Written and validated so far: ${written} of ${m.topics.length} topics, ${sysWritten} of ${m.systems.length} system dissections. Items without a link are upcoming.</p>
 <div class="summary js-only" aria-label="Your progress">
 <div class="stat"><b id="stat-percent">0%</b><span id="stat-done">Overall completion</span></div>
 <div class="stat"><b id="stat-remaining">0 h</b><span>Estimated study time remaining</span></div>
@@ -49,7 +49,7 @@ function buildIndex() {
 <label>Level<select id="f-level"><option value="">All</option>${opts(LEVELS.map((l) => [l, l]))}</select></label>
 <label>Language<select id="f-lang"><option value="">All</option>${opts([['typescript', 'TypeScript'], ['python', 'Python'], ['go', 'Go'], ['rust', 'Rust']])}</select></label>
 <label>Your progress<select id="f-status"><option value="">All</option>${opts([['not-started', 'Not started'], ['in-progress', 'In progress'], ['complete', 'Complete']])}</select></label>
-<label>Content<select id="f-gen"><option value="">All</option>${opts([['complete', 'Written'], ['pending', 'Not yet written']])}</select></label>
+<label>Content<select id="f-gen"><option value="">All</option>${opts([['complete', 'Written'], ['pending', 'Upcoming']])}</select></label>
 </form>
 <p id="result-count" class="muted js-only" role="status" aria-live="polite"></p>
 ${Object.entries(m.domains).map(([k, v], i) => domainGroup(k, v, m.topics.filter((t) => t.domain === k), i === 0)).join('\n')}
@@ -61,10 +61,10 @@ ${domainGroup('S', 'Systems dissected', m.systems, false)}
 
 function buildSystemsIndex() {
   mkdirSync('systems-dissect', { recursive: true });
-  const items = m.systems.map((s) => `<li class="row"><span>${titleLink(s, '../')}</span><span class="meta">${s.status === 'complete' ? '' : 'Not yet written · '}${s.id}</span></li>`).join('');
+  const items = m.systems.map((s) => `<li class="row"><span>${titleLink(s, '../')}</span><span class="meta">${s.status === 'complete' ? '' : 'Upcoming · '}${s.id}</span></li>`).join('');
   const patterns = m.patterns.status === 'complete'
     ? `<a href="patterns/index.html">Cross-cutting patterns</a>`
-    : `Cross-cutting patterns (not yet written)`;
+    : `Cross-cutting patterns (upcoming)`;
   const body = `<main class="wrap" id="main"><h1>System dissections</h1>
 <p class="lede">Interview-style designs for ${m.systems.length} classes of system. Company names describe an educational class of system. Each page separates publicly documented facts, reasonable architectural inference, and hypothetical educational design, and none claims to reproduce a private architecture.</p>
 <p>${patterns} covers ${esc(m.patterns.items.join(', ').toLowerCase())}.</p>
@@ -73,7 +73,7 @@ function buildSystemsIndex() {
 }
 
 function buildTraceability() {
-  const status = (t) => (t.status === 'complete' ? 'Written and validated' : 'Planned, not yet written');
+  const status = (t) => (t.status === 'complete' ? 'Written and validated' : 'Upcoming');
   const pageCell = (t) => (t.status === 'complete' ? `<a href="${t.pagePath}">${esc(t.slug)}</a>` : `<code>${esc(t.pagePath)}</code>`);
   const titleOf = (id) => m.topics.find((t) => t.id === id)?.title ?? id;
   const originals = m.topics.filter((t) => t.originalTopicNumber).sort((a, b) => a.originalTopicNumber - b.originalTopicNumber);
@@ -100,7 +100,7 @@ function build404() {
   writeFileSync('404.html', `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | ${SITE_TITLE}</title>
 <style>:root{color-scheme:light dark}body{font:16px/1.6 system-ui,sans-serif;max-width:60ch;margin:3rem auto;padding:0 16px}</style></head>
-<body><main><h1>Page not found</h1><p>This page does not exist, or it has not been written yet.</p><p><a id="home" href="index.html">Return to the curriculum</a></p></main>
+<body><main><h1>Page not found</h1><p>This page does not exist, or it is still upcoming.</p><p><a id="home" href="index.html">Return to the curriculum</a></p></main>
 <script>var p=location.pathname,i=Math.max(p.indexOf('/topics/'),p.indexOf('/systems-dissect/'));if(i>=0)document.getElementById('home').href=p.slice(0,i+1)+'index.html';</script>
 </body></html>
 `);

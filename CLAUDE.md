@@ -1,7 +1,7 @@
 # Systems Atlas
 
 Static GitHub Pages site teaching system design to senior, staff, and principal engineers: 326 topics,
-32 system dissections, and one patterns page. Live at https://jishnukoottala.github.io/systems-atlas/
+32 system dissections, and one patterns page. Live at https://sd.kootskreate.com/
 
 `SPEC.md` is the full brief. Read it before starting a new phase, and always before the first system
 dissection. `README.md` covers the repository layout and the commands.
