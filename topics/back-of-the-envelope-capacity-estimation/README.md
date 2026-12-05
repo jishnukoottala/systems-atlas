@@ -7,7 +7,7 @@ Back-of-the-envelope estimation is quick arithmetic that finds the rough size of
 - Level: Foundational
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/back-of-the-envelope-capacity-estimation/](https://sd.kootskreate.com/topics/back-of-the-envelope-capacity-estimation/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

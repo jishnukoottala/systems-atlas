@@ -7,7 +7,7 @@ A latency budget divides a user-facing latency target among the steps that make 
 - Level: Intermediate
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/latency-budgets-and-critical-path-analysis/](https://sd.kootskreate.com/topics/latency-budgets-and-critical-path-analysis/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

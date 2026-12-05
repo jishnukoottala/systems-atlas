@@ -7,7 +7,7 @@ Tail latency is the behavior of the slowest part of a latency distribution, usua
 - Level: Advanced
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/tail-latency/](https://sd.kootskreate.com/topics/tail-latency/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

@@ -1,5 +1,48 @@
 lastReviewed: 2026-11-03
 
+## Start here
+
+### The problem in plain words
+
+:::hook
+Picture a coffee shop with one barista who takes about a minute per drink, so at most 60 drinks an hour. At 30 customers an hour, the line stays short. At 55 an hour, the line gets long, even though the barista has not reached the limit. At 70 an hour, the line grows for as long as the rush lasts. Some customers give up and leave, and the barista keeps making drinks for people who are already gone.
+
+Software services behave the same way. This lesson is about how much work a system finishes per second, what limits it, why waiting grows sharply near that limit, and why a busy system is not always a useful one.
+:::
+
+### Words you need
+
+:::terms
+Throughput | How much work finishes per second | Drinks handed over per hour
+Offered load | How much work arrives, whether or not the system can do it | Customers walking in per hour
+Capacity | The most throughput the system can keep up | The barista's limit of 60 drinks an hour
+Bottleneck | The one part that sets the capacity | The single espresso machine every drink needs
+Utilization | The fraction of time a worker is busy | Busy 45 minutes of every hour is 75%
+Queue | Work waiting for a free worker | The line at the counter
+Latency | Time from asking to getting an answer, including the wait | From joining the line to holding the cup
+Goodput | Finished work that someone still wanted | Drinks collected, not drinks left on the counter
+:::
+
+### See it move
+
+:::viz queue-lab | One worker, rising load | An animated model of clients sending requests to a queue in front of one worker that needs 20 ms per request on average, so its capacity is 50 requests per second. A guided tour raises offered load from 30% to 120% of capacity, then adds client timeouts, retries, dropping expired work, a bounded queue, and a second worker. Cards show p50 and p99 latency, throughput, goodput, utilization, and rejections from a seeded simulation. A chart shows latency rising steeply above about 80% utilization.
+service: 20
+workers: 1
+rate: 15
+slo: 100
+step: Light load | rate=15 | One worker, busy about 30% of the time. Most requests find it free, so the median is close to the 20 ms of work itself.
+step: Busier | rate=35 | Load more than doubles, and throughput follows it. The worker is now busy about 70% of the time, and p99 has roughly tripled: some requests wait behind others.
+step: Hockey stick | rate=46 | Only about 30% more load than the last step, yet the median more than triples. Close to full utilization, a small increase in load causes a large increase in waiting.
+step: Over the edge | rate=60 | Offered load is 60 per second, but one worker can finish only about 50. Throughput stops at capacity and the queue grows for as long as the overload lasts, so latency keeps climbing into seconds.
+step: Clients give up | rate=60, timeout=400 | Clients now leave after 400 ms. The worker is still 100% busy and throughput still reads about 50 per second, but goodput falls to zero: every finished request belongs to a client who already left.
+step: Retries pile on | rate=60, timeout=400, retries=2 | Each client retries twice after a timeout. Attempts roughly triple to about 180 per second, while capacity stays at 50. Retries turn an overload into a deeper one.
+step: Drop dead work | rate=60, timeout=400, drop=on | The server skips queued requests whose client has gone. Goodput recovers to about 43 per second, and the excess now fails fast instead of slowly.
+step: Bound the queue | rate=60, queue=10 | At most 10 requests may wait, and the rest are rejected at once. p99 stays near a third of a second, and almost every finished request is useful.
+step: Add a worker | rate=60, workers=2 | A second worker doubles capacity to 100 per second, so 60 per second is 60% utilization. Only changing the bottleneck raised the ceiling.
+:::
+
+The visual runs a queueing model, not a real server: arrivals are random (Poisson) and service times vary exponentially around the 20 ms mean, which is why p99 is several times the median even at light load. The cards summarize 60 simulated seconds per setting, so expect small differences from the round numbers in the captions. Each idea in the tour returns later in this lesson with its mechanism and its math: the bottleneck and Little's Law in Foundations, overload regions in Mechanism, and goodput collapse in Failure modes.
+
 ## Orientation
 
 ### Definition

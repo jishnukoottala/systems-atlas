@@ -7,7 +7,7 @@ Throughput is the rate at which a system completes work, measured in units per t
 - Level: Foundational
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/throughput/](https://sd.kootskreate.com/topics/throughput/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

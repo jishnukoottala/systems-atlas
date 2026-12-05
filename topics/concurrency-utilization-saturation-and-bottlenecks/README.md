@@ -7,7 +7,7 @@ Concurrency is the number of requests in progress at one moment. Utilization is 
 - Level: Intermediate
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/concurrency-utilization-saturation-and-bottlenecks/](https://sd.kootskreate.com/topics/concurrency-utilization-saturation-and-bottlenecks/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 
