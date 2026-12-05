@@ -7,7 +7,7 @@ Latency is the time between a cause and its effect: for a request, the time from
 - Level: Foundational
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/latency/](https://sd.kootskreate.com/topics/latency/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

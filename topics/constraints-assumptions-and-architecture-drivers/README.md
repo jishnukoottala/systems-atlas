@@ -7,7 +7,7 @@ A constraint is a fixed limit on the solution space. An assumption is something 
 - Level: Foundational
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/constraints-assumptions-and-architecture-drivers/](https://sd.kootskreate.com/topics/constraints-assumptions-and-architecture-drivers/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

@@ -7,7 +7,7 @@ A functional requirement states what a system must do: an observable behavior, f
 - Level: Foundational
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/functional-and-non-functional-requirements/](https://sd.kootskreate.com/topics/functional-and-non-functional-requirements/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

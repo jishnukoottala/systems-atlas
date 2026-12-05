@@ -7,7 +7,7 @@ The p99 latency is the value that 99% of requests finish within, for a stated po
 - Level: Intermediate
 - Last reviewed: 2026-11-03
 
-Read the full lesson in [index.html](index.html). It is rendered from [content.md](content.md).
+Read the interactive lesson at [https://sd.kootskreate.com/topics/p99-latency/](https://sd.kootskreate.com/topics/p99-latency/). It is rendered from [content.md](content.md).
 
 ## Diagrams
 

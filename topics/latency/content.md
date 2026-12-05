@@ -1,5 +1,54 @@
 lastReviewed: 2026-11-03
 
+## Start here
+
+### The problem in plain words
+
+:::hook
+You tap Search and wait three seconds. Where did those seconds go? Some of the wait is distance: a signal in fiber needs time to cross an ocean, and nothing makes light faster. Some is ceremony: before your question even leaves, your phone and the server trade greetings to open a secure connection. Some is waiting in line behind other people's requests. Only a small part is the server actually working on yours.
+
+Teams often speed up the part that is easiest to blame, such as the database, when the time is going somewhere else. This lesson teaches you to split a wait into its parts, so you can fix the part that matters.
+:::
+
+### Words you need
+
+:::terms
+Latency | Time from asking to getting the answer | From tapping Search to seeing results
+Round trip time (RTT) | Time for a message to go there and back | Shouting across a canyon and hearing the echo
+Propagation delay | Time for the signal to cross the distance | Light in fiber covers about 200 km per millisecond
+Handshake | Messages exchanged to open a connection before the real request | Dialing and saying hello before asking your question
+Queueing delay | Time spent waiting for a busy worker | Standing in line at the counter
+Service time | Time the server spends working on your request | The barista making your drink
+Transmission delay | Time to push all the bytes onto the link | Pouring a big jug through a narrow funnel
+Percentile | The time that a given share of requests finish within | p99 is the time 99 of every 100 requests beat
+:::
+
+### See it move
+
+:::viz request-journey | Where one request's time goes | A request travels through the states Connecting, Sending, Queued, Processing, Awaiting dependency, and Responding. Cards add up the time spent in each state, and a timeline shows one row per call with a deadline line. A guided tour changes distance, connection reuse, server utilization, dependency calls, the number of sequential calls, and response size.
+km: 50
+reuse: on
+calls: 1
+util: 0.5
+service: 20
+deps: 1
+dep: 10
+kb: 50
+mbps: 50
+deadline: 1000
+step: Next door | km=50 | Client and server 50 km apart, connection already open, server half busy. About 59 ms in total, and travel time is under 1 ms of it: waiting in line and server work dominate.
+step: Across an ocean | km=5600 | The same server 5,600 km away. One round trip now costs about 78 ms, which no faster server can remove. The total is about 136 ms.
+step: New connection | km=5600, reuse=off | A fresh connection adds TCP and TLS 1.3 handshakes, two round trips before the request leaves. The total is about 293 ms, and 235 ms of it is network.
+step: Busy server | km=50, util=0.9 | Back next door, but the server is 90% busy. The wait in the queue grows to about 180 ms, nine times the wait at 50%, and the total reaches about 219 ms.
+step: Slow dependencies | km=50, deps=5, dep=30 | The server calls five downstream services, 30 ms each, one after another. That is 150 ms awaiting dependencies, for a total of about 199 ms.
+step: Call them in parallel | km=50, deps=5, dep=30, parallel=on | The same five calls made at once cost only the slowest one, 30 ms in this model where every call takes the same time. The total drops to about 79 ms.
+step: Chatty page, far away | km=15700, reuse=off, calls=8 | Sydney to Virginia, about 220 ms per round trip, a new connection, and 8 calls one after another. The total is about 2.7 s, and the 1-second deadline passes during the third call.
+step: Batch the calls | km=15700, reuse=off, calls=1 | One batched call in place of eight removes seven round trips. The total falls to about 717 ms, yet 659 ms of it is still network: only moving closer or reusing connections shrinks that part.
+step: Large response | km=50, kb=2000 | Next door again, with a 2 MB response on a 50 Mbit/s link. Transferring the bytes takes 320 ms, more than everything else combined.
+:::
+
+The visual adds up this lesson's own formulas with fixed values instead of random ones: propagation at 200 km per millisecond with a route factor of 1.4, two extra round trips for TCP and TLS 1.3 on a new connection, the mean queueing wait for random service times, and transmission as size ÷ bandwidth. Because it uses averages, it understates the slow end, which [[o92]] and [[o93]] cover. Its states are the ones in the state diagram under Mechanism, and its timeline is a latency budget, the subject of [[a5]].
+
 ## Orientation
 
 ### Definition
