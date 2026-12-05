@@ -8,7 +8,7 @@
     "content": "node scripts/build.ts",
     "build": "node scripts/build.ts && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/site/prerender.ts",
     "preview": "node scripts/site/serve.ts",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node scripts/export-content.ts && tsc --noEmit",
     "test": "vitest run",
     "validate": "node scripts/validate-manifest.ts && node scripts/validate-links.ts",
     "check": "pnpm typecheck && pnpm test && pnpm build && pnpm validate"
